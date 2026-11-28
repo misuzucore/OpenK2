@@ -1,0 +1,24 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# PyInstaller build artifacts
+build/
+dist/
+*.spec
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local measurement data & rendered videos
+data/*.csv
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+data/*.png
+data/*.jpg
+video/
