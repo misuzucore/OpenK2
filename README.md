@@ -1,37 +1,71 @@
-# OpenK2 v1.3 — 维简 WITRN K2 开源纯本地桌面软件
+# OpenK2 — Open-Source Local Desktop Suite for WITRN K2
 
-`OpenK2` 是针对 **WITRN K2** 重新编写的开源、免驱、**零联网、纯只读安全模式**的原生桌面端上位机软件（MIT 协议）。
+**Language / 语言:** **English** | **[简体中文](README_zh-CN.md)**
 
-## 核心功能亮点 (v1.3)
+[![Release](https://img.shields.io/badge/Release-v1.3.0-10B981?style=flat-square)](https://github.com/misuzucore/OpenK2/releases/latest)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-0EA5E9?style=flat-square)](https://github.com/misuzucore/OpenK2/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=flat-square)](LICENSE)
+[![Offline](https://img.shields.io/badge/Privacy-100%25%20Offline%20%26%20Read--Only-8B5CF6?style=flat-square)](PROTOCOL.md)
 
-1. **🖼 高清评测报告图绘制导出工坊 (Chart Studio)**
-   - 点击顶部栏 **「🖼 制图导出」**（或按快捷键 `P`）即可打开交互式图像绘制与导出工坊；
-   - 支持自定义**主标题、充电头/线材/手机测试备注**、切换 **🌙 极夜黑金 / ☀ 纯白论文公众号 / 📘 深海蓝仪器风** 三套配色主题；
-   - 支持 **同图多轴评测海报模式**、**上下分栏独立坐标模式** 以及 **交流纹波与 FFT 频谱报告图模式**，自动绘制曲线渐变阴影、**★ 峰值功率气泡标注**、**⚡ 快充切挡竖线** 与底部 **8 项核心统计汇总卡片**；
-   - 支持 **1080P / 2K (2560×1440) / 4K (3840×2160)** 超清无损 PNG/JPG 导出及**一键复制到系统剪贴板**。
-2. **⚙ 智能两段式自动触发 (上电自动开录 + 空载防误触停录)**
-   - **一键场景预设**：内置「📱 手机充满自停」「⚡ 快充涓流截止」「🔋 放电低压保护」「⏱ 30分钟定时测」四个快捷按钮；
-   - **阶段① 上电自动开录**：开启后自动过滤插上手机前的 `0V / 0A` 空载基线，检测到电流跨过门限瞬间自动从 `00:00:00` 开始计时；
-   - **阶段② 智能防误触停录**：电流/功率/电压低于阈值规则内置**上电预激活保护**——未插手机空载 `0V / 0A` 时绝不误触发暂停，必须先检测到真实充电负载后才进入停录监控，并配有实时倒计时进度条与「停录自动保存 2K 报告图」联动。
-3. **⚡ 快充握手协议、100Hz 挡位自动追踪与 USB-PD 抓包解码**
-   - 常规联机模式下自动 100Hz 追踪并汇总本次充电经历的所有电压挡位阶段（`5V -> PPS -> 9V -> 20V...`）与切挡流水；开启表端 `0xFE` PD 抓包时自动切换显示充电头全部原生 PDO 广播与 RDO 报文。
-4. **🌊 交流纹波与 FFT 频谱示波器 + 零抖动顶栏**
-   - 独立 AC-Coupled `ΔV (mV)` / `ΔI (mA)` 纹波示波与 Hanning 窗 `0–50 Hz` FFT 频谱分析；顶栏连接速率采用 EMA 死区稳频与固定等宽布局，彻底消除 `100 Hz / 99 Hz` 左右晃动。
-5. **🔒 纯本地离线 & 只读安全模式**
-   - 无任何网络请求、无本地端口监听、不写注册表，仅做只读遥测采集，不向设备发送任何 Flash 擦写或配置修改指令。
+`OpenK2` is a clean-room, driver-free, **100% offline and read-only** native desktop oscilloscope & telemetry suite built for the **WITRN K2** USB power meter (MIT License).
 
-## 快速运行
+---
 
-- **免环境双击运行**：双击 `dist\OpenK2\OpenK2.exe` 或 `launch_openk2.bat`。
-- **隔离源码运行**：
-  ```powershell
-  cd E:\Codex_Gemini\K2\OpenK2
-  .\.venv\Scripts\python.exe openk2_app.py
-  ```
+## ✨ Key Features (v1.3.0)
 
-## 快捷键
-- `Space`：暂停 / 继续记录
-- `P`：打开「🖼 制图导出工坊 (Chart Studio)」
-- `W`：在「实时功率曲线」与「纹波与频谱示波器」之间一键切换
-- `M`：开启 / 关闭双游标区间测量
-- `R`：自适应全览时间轴
+1. **🖼 Built-in 4K Chart Export Studio (`Chart Studio`)**
+   - Click **`🖼 制图导出`** in the top bar (or press `P`) to launch the interactive report renderer;
+   - Customize report titles, charger/cable/device notes, and switch between **🌙 Midnight Dark**, **☀ Clean Paper Light**, and **📘 Instrument Blueprint** themes;
+   - Supports **Multi-Axis Poster Overlay**, **Stacked Independent Panels**, and **AC Ripple & FFT Spectrum Report** layouts with gradient area fills, **`★ Peak Power` callout pins**, **`⚡ Gear Stage` transition markers**, and an **8-metric summary footer**;
+   - Export lossless **1080P / 2K (`2560×1440`) / 4K (`3840×2160`)** PNG/JPG images or copy directly to the clipboard in one click.
+
+2. **⚙ Two-Stage Smart Trigger (Auto-Start on Load + Pre-Armed Auto-Stop)**
+   - **One-Click Scene Presets:** Built-in presets for *Phone Full Auto-Stop*, *Trickle Power Cut-off*, *Discharge Low-Voltage Protection*, and *30-Minute Timed Test*;
+   - **Stage ① Auto-Start:** Filters out unloaded `0V / 0A` baseline before a device is plugged in and starts timing from `00:00:00` automatically once load current crosses the threshold;
+   - **Stage ② Pre-Armed Guard:** Below-threshold stop rules wait until real charging load is detected before arming, preventing false pauses during `0V / 0A` standby, with a live countdown progress bar and optional auto-export of 2K report charts upon completion.
+
+3. **⚡ Fast-Charge Protocol, 100 Hz Gear Stage Tracker & USB-PD 3.1 Decoder**
+   - Automatically tracks and summarizes every voltage stage (`5V → 9V → PPS → 20V...`) and transition timeline at `100 Hz` in standard meter mode;
+   - Automatically decodes full native `Source_Capabilities` PDOs, active `RDO` requests, `PPS` 20mV steps, and `SOP'` E-Marker cable specs (`60W / 100W / 240W EPR`) when `0xFE` PD sniffer mode is enabled on the meter.
+
+4. **🌊 AC-Coupled Ripple & FFT Spectrum Oscilloscope**
+   - Dedicated `ΔV (mV)` / `ΔI (mA)` AC-coupled waveform scope with `±Vpp/2` peak envelope lines and **Hanning-windowed FFT spectrum analysis (`0–50 Hz`)**;
+   - Stabilized tabular top-bar packet rate indicator (`100 Hz` deadband + fixed-width layout) for zero UI jitter.
+
+5. **🔒 100% Local Offline & Read-Only Safety**
+   - Zero outbound network requests, zero telemetry, zero local web servers, and strictly read-only USB HID acquisition (never sends Flash write or erase opcodes).
+
+---
+
+## 🚀 Quick Start
+
+### Option 1: Portable Windows Executable (Recommended)
+1. Download `OpenK2_v1.3.0_Win64_Portable.zip` from **[GitHub Releases](https://github.com/misuzucore/OpenK2/releases/latest)**.
+2. Extract the full folder and run **`OpenK2.exe`** (no Python or external USB drivers required).
+
+### Option 2: Run from Python Source
+```powershell
+git clone https://github.com/misuzucore/OpenK2.git
+cd OpenK2
+pip install -r requirements.txt
+python openk2_app.py
+```
+
+---
+
+## ⌨️ Keyboard Shortcuts
+
+| Key | Action |
+|-----|--------|
+| `Space` | Pause / Resume curve recording |
+| `P` | Open **Chart Export Studio** (1080P / 2K / 4K report generator) |
+| `W` | Switch between **Main V/I/W Waveform** and **AC Ripple & FFT Scope** |
+| `M` | Toggle **Dual-Cursor Range Measurement** (`mAh / mWh / Δt`) |
+| `R` | Fit full session timeline |
+
+---
+
+## 📄 Documentation & License
+
+- USB HID 64-byte packet specification: [PROTOCOL.md](PROTOCOL.md)
+- Released under the [MIT License](LICENSE) for personal learning, research, and open-source interoperability.
